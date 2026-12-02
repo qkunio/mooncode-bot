@@ -15,7 +15,7 @@ description: MoonCode 适配 Kimi Code KAP 协议变更的通用套路与检查�
 | 对话 reducer（turns / items） | `KimiCode/Core/Conversation.swift`、`KimiCode/Core/Transcript.swift` |
 | 会话页状态 | `KimiCode/Features/Session/ChatModel.swift`、`ConversationBuilder.swift` |
 | 体验模式假后端（协议变了也要能编译） | `KimiCode/Core/DemoClient.swift` |
-| 离线检查脚本 | `scripts/check-attachments.sh`、`scripts/check-device-usage.sh` |
+| 离线检查脚本 | `scripts/check-attachments.sh`、`scripts/check-defaults.sh`、`scripts/check-session-list.sh`、`scripts/check-streaming.sh` |
 
 ## 常用模式
 1. **路由改名/删除**：新路由优先；仅在 HTTP 404 或信封 40401/40001（路由不存在）时回退旧路由，并记住降级结果避免每次试错。
