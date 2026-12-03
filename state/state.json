@@ -4,10 +4,17 @@
     "compat_sha": "62402f173c5a838a1c1f8fa263b637a22486fa39",
     "compat_blob": "fcb8427c6834d8e3fc9b6568788cbfc47d97c9eb",
     "compat_at": "2026-11-26T18:10:43+00:00",
-    "seen_version": "2.8.1",
+    "seen_version": "2.9.0",
     "compat_version": "2.8.1"
   },
-  "inflight": null,
+  "inflight": {
+    "head": "914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58",
+    "label": "2.9.0",
+    "contract_blob": "d750e0795b17b0971f10062bc1da0a7cee6ca392",
+    "status": "adapting",
+    "attempts": 1,
+    "last_error": "command failed (1): git add -A -- . :(exclude)build\nThe following paths are ignored by one of your .gitignore files:\nbuild\nhint: Use -f if you really want to add them.\nhint: Disable this message with \"git config set advice.addIgnoredFile false\""
+  },
   "last_release": null,
   "history": [
     {
@@ -16,7 +23,14 @@
       "outcome": "compatible",
       "version": "2.8.0",
       "changes": 238
+    },
+    {
+      "run": "20261203-204713",
+      "at": "2026-12-03T21:01:51+00:00",
+      "outcome": "failed",
+      "version": "2.9.0",
+      "error": "command failed (1): git add -A -- . :(exclude)build\nThe following paths are ignored by one of your .gitignore files:\nbuild\nhint: Use -f if you really want to add them.\nhint: Disable this message with \"git config set advice.addIgnoredFile false\""
     }
   ],
-  "updated_at": "2026-11-26T18:10:43+00:00"
+  "updated_at": "2026-12-03T21:03:38+00:00"
 }

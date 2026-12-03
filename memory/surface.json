@@ -1,533 +1,554 @@
 {
   "ops": {
     "* /api/v1/files": [
-      "KimiCode/Core/KapClient.swift:352",
-      "KimiCode/Core/KapClient.swift:370"
+      "KimiCode/Core/KapClient.swift:346",
+      "KimiCode/Core/KapClient.swift:364"
     ],
     "* /api/v1/media": [
-      "KimiCode/Core/KapClient.swift:374"
+      "KimiCode/Core/KapClient.swift:368"
     ],
     "* /api/v1/providers/{}": [
-      "KimiCode/Core/KapClient.swift:168"
+      "KimiCode/Core/KapClient.swift:162"
     ],
     "* /api/v1/sessions": [
-      "KimiCode/Core/KapClient.swift:373"
+      "KimiCode/Core/KapClient.swift:367"
     ],
     "* /api/v1/sessions/{}": [
       "KimiCode/Core/Endpoint.swift:29"
     ],
     "GET /api/v1/catalog/providers": [
-      "KimiCode/Core/KapClient.swift:195"
+      "KimiCode/Core/KapClient.swift:189"
     ],
     "GET /api/v1/config": [
-      "KimiCode/Core/KapClient.swift:133",
-      "KimiCode/Core/KapClient.swift:154"
+      "KimiCode/Core/KapClient.swift:127",
+      "KimiCode/Core/KapClient.swift:148"
     ],
     "GET /api/v1/files/{}": [
       "config:surface_extra"
     ],
     "GET /api/v1/fs:browse": [
-      "KimiCode/Core/KapClient.swift:56"
+      "KimiCode/Core/KapClient.swift:50"
     ],
     "GET /api/v1/fs:home": [
-      "KimiCode/Core/KapClient.swift:60"
+      "KimiCode/Core/KapClient.swift:54"
     ],
     "GET /api/v1/meta": [
       "KimiCode/Core/KapClient.swift:25"
     ],
     "GET /api/v1/models": [
-      "KimiCode/Core/KapClient.swift:128"
+      "KimiCode/Core/KapClient.swift:122"
     ],
     "GET /api/v1/oauth/usage": [
-      "KimiCode/Core/KapClient.swift:221"
+      "KimiCode/Core/KapClient.swift:215"
     ],
     "GET /api/v1/oauth/userinfo": [
-      "KimiCode/Core/KapClient.swift:226"
+      "KimiCode/Core/KapClient.swift:220"
     ],
     "GET /api/v1/providers": [
-      "KimiCode/Core/KapClient.swift:143"
+      "KimiCode/Core/KapClient.swift:137"
     ],
     "GET /api/v1/providers/{}": [
-      "KimiCode/Core/KapClient.swift:149"
+      "KimiCode/Core/KapClient.swift:143"
     ],
     "GET /api/v1/sessions": [
-      "KimiCode/Core/KapClient.swift:41"
+      "KimiCode/Core/KapClient.swift:35"
     ],
     "GET /api/v1/sessions/{}": [
-      "KimiCode/Core/KapClient.swift:231"
+      "KimiCode/Core/KapClient.swift:225"
     ],
     "GET /api/v1/sessions/{}/agents/main/turns": [
-      "KimiCode/Core/KapClient.swift:277"
+      "KimiCode/Core/KapClient.swift:271"
     ],
     "GET /api/v1/sessions/{}/approvals": [
-      "KimiCode/Core/KapClient.swift:436"
+      "KimiCode/Core/KapClient.swift:430"
     ],
     "GET /api/v1/sessions/{}/interactions": [
-      "KimiCode/Core/KapClient.swift:432"
+      "KimiCode/Core/KapClient.swift:426"
     ],
     "GET /api/v1/sessions/{}/media/{}": [
       "config:surface_extra"
     ],
     "GET /api/v1/sessions/{}/questions": [
-      "KimiCode/Core/KapClient.swift:459"
+      "KimiCode/Core/KapClient.swift:453"
     ],
     "GET /api/v1/sessions/{}/status": [
-      "KimiCode/Core/KapClient.swift:235"
+      "KimiCode/Core/KapClient.swift:229"
     ],
     "GET /api/v1/sessions/{}/transcript": [
-      "KimiCode/Core/KapClient.swift:285"
+      "KimiCode/Core/KapClient.swift:279"
     ],
     "GET /api/v1/workspaces": [
-      "KimiCode/Core/KapClient.swift:45"
+      "KimiCode/Core/KapClient.swift:39"
     ],
     "POST /api/v1/config": [
-      "KimiCode/Core/KapClient.swift:137"
+      "KimiCode/Core/KapClient.swift:131"
     ],
     "POST /api/v1/providers": [
-      "KimiCode/Core/KapClient.swift:159"
+      "KimiCode/Core/KapClient.swift:153"
     ],
     "POST /api/v1/providers/{}:refresh": [
-      "KimiCode/Core/KapClient.swift:188"
+      "KimiCode/Core/KapClient.swift:182"
     ],
     "POST /api/v1/providers:import_catalog": [
-      "KimiCode/Core/KapClient.swift:214"
+      "KimiCode/Core/KapClient.swift:208"
     ],
     "POST /api/v1/sessions": [
-      "KimiCode/Core/KapClient.swift:323"
+      "KimiCode/Core/KapClient.swift:317"
     ],
     "POST /api/v1/sessions/{}/approvals/{}": [
-      "KimiCode/Core/KapClient.swift:447"
+      "KimiCode/Core/KapClient.swift:441"
     ],
     "POST /api/v1/sessions/{}/fs:list": [
-      "KimiCode/Core/KapClient.swift:66"
+      "KimiCode/Core/KapClient.swift:60"
     ],
     "POST /api/v1/sessions/{}/fs:read": [
-      "KimiCode/Core/KapClient.swift:122"
+      "KimiCode/Core/KapClient.swift:116"
     ],
     "POST /api/v1/sessions/{}/interactions/{}": [
-      "KimiCode/Core/KapClient.swift:490",
-      "KimiCode/Core/KapClient.swift:500"
+      "KimiCode/Core/KapClient.swift:484",
+      "KimiCode/Core/KapClient.swift:494"
     ],
     "POST /api/v1/sessions/{}/profile": [
-      "KimiCode/Core/KapClient.swift:246",
-      "KimiCode/Core/KapClient.swift:255"
+      "KimiCode/Core/KapClient.swift:240",
+      "KimiCode/Core/KapClient.swift:249"
     ],
     "POST /api/v1/sessions/{}/prompts": [
-      "KimiCode/Core/KapClient.swift:332"
+      "KimiCode/Core/KapClient.swift:326"
     ],
     "POST /api/v1/sessions/{}/questions/{}": [
-      "KimiCode/Core/KapClient.swift:464"
+      "KimiCode/Core/KapClient.swift:458"
     ],
     "POST /api/v1/sessions/{}/questions/{}:dismiss": [
-      "KimiCode/Core/KapClient.swift:471"
+      "KimiCode/Core/KapClient.swift:465"
     ],
     "POST /api/v1/sessions/{}:abort": [
-      "KimiCode/Core/KapClient.swift:425"
+      "KimiCode/Core/KapClient.swift:419"
     ],
     "POST /api/v1/sessions/{}:cancel": [
-      "KimiCode/Core/KapClient.swift:420"
+      "KimiCode/Core/KapClient.swift:414"
     ],
     "POST /api/v1/sessions/{}:delete": [
-      "KimiCode/Core/KapClient.swift:263"
+      "KimiCode/Core/KapClient.swift:257"
     ],
     "POST /api/v1/sessions/{}:undo": [
-      "KimiCode/Core/KapClient.swift:291",
-      "KimiCode/Core/KapClient.swift:305"
+      "KimiCode/Core/KapClient.swift:285",
+      "KimiCode/Core/KapClient.swift:299"
     ],
     "POST /api/v1/workspaces": [
-      "KimiCode/Core/KapClient.swift:52"
+      "KimiCode/Core/KapClient.swift:46"
     ],
     "PUT /api/v1/providers/{}": [
-      "KimiCode/Core/KapClient.swift:163"
+      "KimiCode/Core/KapClient.swift:157"
     ],
     "ws * aborted": [
-      "KimiCode/Features/Session/ChatModel.swift:219"
+      "KimiCode/Features/Session/ChatModel.swift:300"
     ],
     "ws * access_denied": [
       "KimiCode/Core/AuthStore.swift:297"
     ],
     "ws * ack": [
-      "KimiCode/Core/EventStream.swift:415"
+      "KimiCode/Core/EventStream.swift:489",
+      "KimiCode/Core/EventStream.swift:525"
     ],
     "ws * agent": [
-      "KimiCode/Core/EventStream.swift:476",
-      "KimiCode/Core/Transcript.swift:654"
+      "KimiCode/Core/EventStream.swift:447",
+      "KimiCode/Core/Transcript.swift:793"
     ],
     "ws * agentswarm": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:649",
-      "KimiCode/Features/Session/ConversationBuilder.swift:673"
+      "KimiCode/Features/Session/ConversationBuilder.swift:853",
+      "KimiCode/Features/Session/ConversationBuilder.swift:877"
     ],
     "ws * append": [
-      "KimiCode/Core/Transcript.swift:307"
+      "KimiCode/Core/Transcript.swift:282"
+    ],
+    "ws * archived": [
+      "KimiCode/Core/SessionListPool.swift:140"
     ],
     "ws * askuserquestion": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:650",
-      "KimiCode/Features/Session/ConversationBuilder.swift:674"
+      "KimiCode/Features/Session/ConversationBuilder.swift:854",
+      "KimiCode/Features/Session/ConversationBuilder.swift:878"
     ],
     "ws * assistant_message": [
-      "KimiCode/Core/Conversation.swift:648"
+      "KimiCode/Core/Conversation.swift:696"
     ],
     "ws * attachment": [
-      "KimiCode/Core/Transcript.swift:332"
+      "KimiCode/Core/Transcript.swift:307"
     ],
     "ws * attachment_upsert": [
-      "KimiCode/Core/Transcript.swift:332"
+      "KimiCode/Core/Transcript.swift:307"
     ],
     "ws * authorization_pending": [
       "KimiCode/Core/AuthStore.swift:295"
     ],
     "ws * bash": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:641",
-      "KimiCode/Features/Session/ConversationBuilder.swift:664",
-      "KimiCode/Features/Session/ConversationBuilder.swift:717",
-      "KimiCode/Features/Session/ConversationBuilder.swift:876",
-      "KimiCode/Features/Session/ConversationBuilder.swift:947"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1080",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1151",
+      "KimiCode/Features/Session/ConversationBuilder.swift:845",
+      "KimiCode/Features/Session/ConversationBuilder.swift:868",
+      "KimiCode/Features/Session/ConversationBuilder.swift:921"
     ],
     "ws * cancelled": [
-      "KimiCode/Features/Session/ChatModel.swift:225",
-      "KimiCode/Features/Session/ConversationBuilder.swift:390"
+      "KimiCode/Features/Session/ChatModel.swift:306",
+      "KimiCode/Features/Session/ConversationBuilder.swift:570"
     ],
     "ws * context": [
-      "KimiCode/Core/EventStream.swift:488"
+      "KimiCode/Core/EventStream.swift:457"
+    ],
+    "ws * created": [
+      "KimiCode/Core/SessionListPool.swift:142"
     ],
     "ws * creategoal": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:651",
-      "KimiCode/Features/Session/ConversationBuilder.swift:676"
+      "KimiCode/Features/Session/ConversationBuilder.swift:855",
+      "KimiCode/Features/Session/ConversationBuilder.swift:880"
     ],
     "ws * croncreate": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:655"
+      "KimiCode/Features/Session/ConversationBuilder.swift:859"
     ],
     "ws * crondelete": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:655"
+      "KimiCode/Features/Session/ConversationBuilder.swift:859"
     ],
     "ws * cronlist": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:655"
+      "KimiCode/Features/Session/ConversationBuilder.swift:859"
     ],
     "ws * darwin": [
       "KimiCode/Core/Models.swift:58"
     ],
+    "ws * deleted": [
+      "KimiCode/Core/SessionListPool.swift:140"
+    ],
     "ws * edit": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:642",
-      "KimiCode/Features/Session/ConversationBuilder.swift:665",
-      "KimiCode/Features/Session/ConversationBuilder.swift:715",
-      "KimiCode/Features/Session/ConversationBuilder.swift:771",
-      "KimiCode/Features/Session/ConversationBuilder.swift:882",
-      "KimiCode/Features/Session/ConversationBuilder.swift:952"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1086",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1156",
+      "KimiCode/Features/Session/ConversationBuilder.swift:846",
+      "KimiCode/Features/Session/ConversationBuilder.swift:869",
+      "KimiCode/Features/Session/ConversationBuilder.swift:919",
+      "KimiCode/Features/Session/ConversationBuilder.swift:975"
     ],
     "ws * error": [
-      "KimiCode/Core/EventStream.swift:527",
-      "KimiCode/Features/Session/ConversationBuilder.swift:388"
+      "KimiCode/Core/EventStream.swift:489",
+      "KimiCode/Core/EventStream.swift:569",
+      "KimiCode/Features/Session/ConversationBuilder.swift:568"
     ],
     "ws * exitplanmode": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:640",
-      "KimiCode/Features/Session/ConversationBuilder.swift:675"
+      "KimiCode/Features/Session/ConversationBuilder.swift:844",
+      "KimiCode/Features/Session/ConversationBuilder.swift:879"
     ],
     "ws * expired_token": [
       "KimiCode/Core/AuthStore.swift:298"
     ],
     "ws * failed": [
-      "KimiCode/Core/Conversation.swift:706",
-      "KimiCode/Features/Session/ChatModel.swift:227"
+      "KimiCode/Core/Conversation.swift:754",
+      "KimiCode/Features/Session/ChatModel.swift:308"
     ],
     "ws * file": [
-      "KimiCode/Core/Models.swift:1255"
+      "KimiCode/Core/Models.swift:1263"
     ],
     "ws * frame": [
-      "KimiCode/Core/Transcript.swift:301"
+      "KimiCode/Core/Transcript.swift:276"
     ],
     "ws * frame_upsert": [
-      "KimiCode/Core/Transcript.swift:301"
+      "KimiCode/Core/Transcript.swift:276"
     ],
     "ws * getgoal": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:651",
-      "KimiCode/Features/Session/ConversationBuilder.swift:677"
+      "KimiCode/Features/Session/ConversationBuilder.swift:855",
+      "KimiCode/Features/Session/ConversationBuilder.swift:881"
     ],
     "ws * glob": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:645",
-      "KimiCode/Features/Session/ConversationBuilder.swift:668",
-      "KimiCode/Features/Session/ConversationBuilder.swift:724",
-      "KimiCode/Features/Session/ConversationBuilder.swift:879",
-      "KimiCode/Features/Session/ConversationBuilder.swift:949"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1083",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1153",
+      "KimiCode/Features/Session/ConversationBuilder.swift:849",
+      "KimiCode/Features/Session/ConversationBuilder.swift:872",
+      "KimiCode/Features/Session/ConversationBuilder.swift:928"
     ],
     "ws * grep": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:644",
-      "KimiCode/Features/Session/ConversationBuilder.swift:667",
-      "KimiCode/Features/Session/ConversationBuilder.swift:719",
-      "KimiCode/Features/Session/ConversationBuilder.swift:768",
-      "KimiCode/Features/Session/ConversationBuilder.swift:877",
-      "KimiCode/Features/Session/ConversationBuilder.swift:948"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1081",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1152",
+      "KimiCode/Features/Session/ConversationBuilder.swift:848",
+      "KimiCode/Features/Session/ConversationBuilder.swift:871",
+      "KimiCode/Features/Session/ConversationBuilder.swift:923",
+      "KimiCode/Features/Session/ConversationBuilder.swift:972"
     ],
     "ws * interaction": [
-      "KimiCode/Core/EventStream.swift:500",
-      "KimiCode/Core/Transcript.swift:330"
+      "KimiCode/Core/EventStream.swift:467",
+      "KimiCode/Core/Transcript.swift:305"
     ],
     "ws * interaction_upsert": [
-      "KimiCode/Core/Transcript.swift:330"
+      "KimiCode/Core/Transcript.swift:305"
     ],
     "ws * interrupted": [
-      "KimiCode/Core/Conversation.swift:707"
+      "KimiCode/Core/Conversation.swift:755"
     ],
     "ws * item": [
-      "KimiCode/Core/Conversation.swift:344",
-      "KimiCode/Core/Conversation.swift:349",
-      "KimiCode/Core/Conversation.swift:354",
-      "KimiCode/Core/Conversation.swift:360",
-      "KimiCode/Core/Conversation.swift:367",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:325",
+      "KimiCode/Core/Conversation.swift:330",
+      "KimiCode/Core/Conversation.swift:335",
+      "KimiCode/Core/Conversation.swift:341",
+      "KimiCode/Core/Conversation.swift:348",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * item_delta": [
-      "KimiCode/Core/Conversation.swift:360",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:341",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * item_ended": [
-      "KimiCode/Core/Conversation.swift:349",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:330",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * item_removed": [
-      "KimiCode/Core/Conversation.swift:367",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:348",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * item_started": [
-      "KimiCode/Core/Conversation.swift:344",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:325",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * item_updated": [
-      "KimiCode/Core/Conversation.swift:354",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:335",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * items": [
-      "KimiCode/Core/Transcript.swift:338"
+      "KimiCode/Core/Transcript.swift:313"
     ],
     "ws * items_remove": [
-      "KimiCode/Core/Transcript.swift:338"
+      "KimiCode/Core/Transcript.swift:313"
     ],
     "ws * linux": [
       "KimiCode/Core/Models.swift:60"
     ],
     "ws * ls": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:646",
-      "KimiCode/Features/Session/ConversationBuilder.swift:669",
-      "KimiCode/Features/Session/ConversationBuilder.swift:729",
-      "KimiCode/Features/Session/ConversationBuilder.swift:880",
-      "KimiCode/Features/Session/ConversationBuilder.swift:950"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1084",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1154",
+      "KimiCode/Features/Session/ConversationBuilder.swift:850",
+      "KimiCode/Features/Session/ConversationBuilder.swift:873",
+      "KimiCode/Features/Session/ConversationBuilder.swift:933"
     ],
     "ws * marker": [
-      "KimiCode/Core/Transcript.swift:199",
-      "KimiCode/Core/Transcript.swift:323"
+      "KimiCode/Core/Transcript.swift:178",
+      "KimiCode/Core/Transcript.swift:298"
     ],
     "ws * marker_upsert": [
-      "KimiCode/Core/Transcript.swift:323"
+      "KimiCode/Core/Transcript.swift:298"
     ],
     "ws * max_steps": [
-      "KimiCode/Features/Session/ChatModel.swift:220"
+      "KimiCode/Features/Session/ChatModel.swift:301"
     ],
     "ws * meta": [
-      "KimiCode/Core/Transcript.swift:336"
+      "KimiCode/Core/Transcript.swift:311"
     ],
     "ws * meta_merge": [
-      "KimiCode/Core/Transcript.swift:336"
+      "KimiCode/Core/Transcript.swift:311"
     ],
     "ws * multi_edit": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:642",
-      "KimiCode/Features/Session/ConversationBuilder.swift:665",
-      "KimiCode/Features/Session/ConversationBuilder.swift:715",
-      "KimiCode/Features/Session/ConversationBuilder.swift:771"
+      "KimiCode/Features/Session/ConversationBuilder.swift:846",
+      "KimiCode/Features/Session/ConversationBuilder.swift:869",
+      "KimiCode/Features/Session/ConversationBuilder.swift:919",
+      "KimiCode/Features/Session/ConversationBuilder.swift:975"
     ],
     "ws * notice": [
-      "KimiCode/Core/Conversation.swift:379",
-      "KimiCode/Core/EventStream.swift:461",
-      "KimiCode/Features/Session/ConversationBuilder.swift:403"
+      "KimiCode/Core/Conversation.swift:360",
+      "KimiCode/Core/EventStream.swift:433",
+      "KimiCode/Features/Session/ConversationBuilder.swift:583"
     ],
     "ws * notification": [
-      "KimiCode/Core/Conversation.swift:655"
+      "KimiCode/Core/Conversation.swift:703"
     ],
     "ws * off": [
-      "KimiCode/Core/Models.swift:1176"
+      "KimiCode/Core/Models.swift:1185"
     ],
     "ws * on": [
-      "KimiCode/Core/Models.swift:1175"
+      "KimiCode/Core/Models.swift:1184"
     ],
     "ws * ping": [
-      "KimiCode/Core/EventStream.swift:392"
+      "KimiCode/Core/EventStream.swift:425"
     ],
     "ws * pong": [
-      "KimiCode/Core/EventStream.swift:389"
+      "KimiCode/Core/EventStream.swift:422",
+      "KimiCode/Core/EventStream.swift:428"
     ],
     "ws * prompt": [
-      "KimiCode/Core/Transcript.swift:334"
+      "KimiCode/Core/Transcript.swift:309"
     ],
     "ws * prompt_upsert": [
-      "KimiCode/Core/Transcript.swift:334"
+      "KimiCode/Core/Transcript.swift:309"
     ],
     "ws * read": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:640",
-      "KimiCode/Features/Session/ConversationBuilder.swift:663",
-      "KimiCode/Features/Session/ConversationBuilder.swift:706",
-      "KimiCode/Features/Session/ConversationBuilder.swift:766",
-      "KimiCode/Features/Session/ConversationBuilder.swift:875",
-      "KimiCode/Features/Session/ConversationBuilder.swift:946"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1079",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1150",
+      "KimiCode/Features/Session/ConversationBuilder.swift:844",
+      "KimiCode/Features/Session/ConversationBuilder.swift:867",
+      "KimiCode/Features/Session/ConversationBuilder.swift:910",
+      "KimiCode/Features/Session/ConversationBuilder.swift:970"
     ],
     "ws * reasoning": [
-      "KimiCode/Core/Conversation.swift:651"
+      "KimiCode/Core/Conversation.swift:699"
     ],
     "ws * reset": [
-      "KimiCode/Core/Transcript.swift:292"
+      "KimiCode/Core/Transcript.swift:267"
     ],
     "ws * response": [
-      "KimiCode/Core/EventStream.swift:400"
+      "KimiCode/Core/EventStream.swift:489",
+      "KimiCode/Core/EventStream.swift:511"
+    ],
+    "ws * restored": [
+      "KimiCode/Core/SessionListPool.swift:142"
     ],
     "ws * resync_required": [
-      "KimiCode/Core/EventStream.swift:454"
+      "KimiCode/Core/EventStream.swift:489",
+      "KimiCode/Core/EventStream.swift:563"
     ],
     "ws * running": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:389"
+      "KimiCode/Features/Session/ConversationBuilder.swift:569"
     ],
     "ws * search": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:644",
-      "KimiCode/Features/Session/ConversationBuilder.swift:667",
-      "KimiCode/Features/Session/ConversationBuilder.swift:719",
-      "KimiCode/Features/Session/ConversationBuilder.swift:768",
-      "KimiCode/Features/Session/ConversationBuilder.swift:878",
-      "KimiCode/Features/Session/ConversationBuilder.swift:948"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1082",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1152",
+      "KimiCode/Features/Session/ConversationBuilder.swift:848",
+      "KimiCode/Features/Session/ConversationBuilder.swift:871",
+      "KimiCode/Features/Session/ConversationBuilder.swift:923",
+      "KimiCode/Features/Session/ConversationBuilder.swift:972"
     ],
     "ws * session_media": [
-      "KimiCode/Core/Models.swift:1258"
+      "KimiCode/Core/Models.swift:1266"
     ],
     "ws * setgoalbudget": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:651",
-      "KimiCode/Features/Session/ConversationBuilder.swift:678"
+      "KimiCode/Features/Session/ConversationBuilder.swift:855",
+      "KimiCode/Features/Session/ConversationBuilder.swift:882"
     ],
     "ws * slow_down": [
       "KimiCode/Core/AuthStore.swift:296"
     ],
     "ws * step": [
-      "KimiCode/Core/Transcript.swift:296"
+      "KimiCode/Core/Transcript.swift:271"
     ],
     "ws * step_upsert": [
-      "KimiCode/Core/Transcript.swift:296"
+      "KimiCode/Core/Transcript.swift:271"
     ],
     "ws * task": [
-      "KimiCode/Core/Transcript.swift:328",
-      "KimiCode/Features/Session/ConversationBuilder.swift:649",
-      "KimiCode/Features/Session/ConversationBuilder.swift:672",
-      "KimiCode/Features/Session/ConversationBuilder.swift:738"
+      "KimiCode/Core/Transcript.swift:303",
+      "KimiCode/Features/Session/ConversationBuilder.swift:853",
+      "KimiCode/Features/Session/ConversationBuilder.swift:876",
+      "KimiCode/Features/Session/ConversationBuilder.swift:942"
     ],
     "ws * task_upsert": [
-      "KimiCode/Core/Transcript.swift:328"
+      "KimiCode/Core/Transcript.swift:303"
     ],
     "ws * tasklist": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:653",
-      "KimiCode/Features/Session/ConversationBuilder.swift:681"
+      "KimiCode/Features/Session/ConversationBuilder.swift:857",
+      "KimiCode/Features/Session/ConversationBuilder.swift:885"
     ],
     "ws * taskoutput": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:640",
-      "KimiCode/Features/Session/ConversationBuilder.swift:682"
+      "KimiCode/Features/Session/ConversationBuilder.swift:844",
+      "KimiCode/Features/Session/ConversationBuilder.swift:886"
     ],
     "ws * taskref": [
-      "KimiCode/Core/Transcript.swift:200",
-      "KimiCode/Core/Transcript.swift:323"
+      "KimiCode/Core/Transcript.swift:179",
+      "KimiCode/Core/Transcript.swift:298"
     ],
     "ws * taskref_upsert": [
-      "KimiCode/Core/Transcript.swift:323"
+      "KimiCode/Core/Transcript.swift:298"
     ],
     "ws * taskstop": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:654",
-      "KimiCode/Features/Session/ConversationBuilder.swift:683"
+      "KimiCode/Features/Session/ConversationBuilder.swift:858",
+      "KimiCode/Features/Session/ConversationBuilder.swift:887"
     ],
     "ws * text": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:355"
+      "KimiCode/Features/Session/ConversationBuilder.swift:535"
     ],
     "ws * thinking": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:358"
+      "KimiCode/Features/Session/ConversationBuilder.swift:417",
+      "KimiCode/Features/Session/ConversationBuilder.swift:538"
     ],
     "ws * todo": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:648",
-      "KimiCode/Features/Session/ConversationBuilder.swift:671",
-      "KimiCode/Features/Session/ConversationBuilder.swift:738"
+      "KimiCode/Features/Session/ConversationBuilder.swift:852",
+      "KimiCode/Features/Session/ConversationBuilder.swift:875",
+      "KimiCode/Features/Session/ConversationBuilder.swift:942"
     ],
     "ws * tool": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:384"
+      "KimiCode/Features/Session/ConversationBuilder.swift:564"
     ],
     "ws * tool_call": [
-      "KimiCode/Core/Conversation.swift:653"
+      "KimiCode/Core/Conversation.swift:701"
     ],
     "ws * transcript": [
-      "KimiCode/Core/EventStream.swift:510"
+      "KimiCode/Core/EventStream.swift:476"
     ],
     "ws * transcript_ops": [
-      "KimiCode/Core/EventStream.swift:510"
+      "KimiCode/Core/EventStream.swift:476"
     ],
     "ws * transcript_reset": [
-      "KimiCode/Core/EventStream.swift:510"
+      "KimiCode/Core/EventStream.swift:476"
     ],
     "ws * turn": [
-      "KimiCode/Core/Conversation.swift:334",
-      "KimiCode/Core/Conversation.swift:336",
-      "KimiCode/Core/Conversation.swift:338",
-      "KimiCode/Core/EventStream.swift:461",
-      "KimiCode/Core/Transcript.swift:198",
-      "KimiCode/Core/Transcript.swift:294"
+      "KimiCode/Core/Conversation.swift:315",
+      "KimiCode/Core/Conversation.swift:317",
+      "KimiCode/Core/Conversation.swift:319",
+      "KimiCode/Core/EventStream.swift:433",
+      "KimiCode/Core/Transcript.swift:177",
+      "KimiCode/Core/Transcript.swift:269"
     ],
     "ws * turn_ended": [
-      "KimiCode/Core/Conversation.swift:336",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:317",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * turn_started": [
-      "KimiCode/Core/Conversation.swift:334",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:315",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * turn_updated": [
-      "KimiCode/Core/Conversation.swift:338",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:319",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * turn_upsert": [
-      "KimiCode/Core/Transcript.swift:294"
+      "KimiCode/Core/Transcript.swift:269"
     ],
     "ws * turns": [
-      "KimiCode/Core/Conversation.swift:332",
-      "KimiCode/Core/Conversation.swift:372",
-      "KimiCode/Core/Conversation.swift:374",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:313",
+      "KimiCode/Core/Conversation.swift:353",
+      "KimiCode/Core/Conversation.swift:355",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * turns_failed": [
-      "KimiCode/Core/Conversation.swift:374",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:355",
+      "KimiCode/Core/EventStream.swift:433"
     ],
     "ws * turns_removed": [
-      "KimiCode/Core/Conversation.swift:372",
-      "KimiCode/Core/EventStream.swift:461"
+      "KimiCode/Core/Conversation.swift:353",
+      "KimiCode/Core/EventStream.swift:433"
+    ],
+    "ws * updated": [
+      "KimiCode/Core/SessionListPool.swift:144"
     ],
     "ws * updategoal": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:651",
-      "KimiCode/Features/Session/ConversationBuilder.swift:679"
+      "KimiCode/Features/Session/ConversationBuilder.swift:855",
+      "KimiCode/Features/Session/ConversationBuilder.swift:883"
     ],
     "ws * url": [
-      "KimiCode/Core/Models.swift:1261"
+      "KimiCode/Core/Models.swift:1269"
     ],
     "ws * usage": [
-      "KimiCode/Core/EventStream.swift:488"
+      "KimiCode/Core/EventStream.swift:457"
     ],
     "ws * user_message": [
-      "KimiCode/Core/Conversation.swift:645"
+      "KimiCode/Core/Conversation.swift:693"
     ],
     "ws * waitfor": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:652",
-      "KimiCode/Features/Session/ConversationBuilder.swift:680"
+      "KimiCode/Features/Session/ConversationBuilder.swift:856",
+      "KimiCode/Features/Session/ConversationBuilder.swift:884"
     ],
     "ws * web_fetch": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:647",
-      "KimiCode/Features/Session/ConversationBuilder.swift:670",
-      "KimiCode/Features/Session/ConversationBuilder.swift:731",
-      "KimiCode/Features/Session/ConversationBuilder.swift:881",
-      "KimiCode/Features/Session/ConversationBuilder.swift:951"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1085",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1155",
+      "KimiCode/Features/Session/ConversationBuilder.swift:851",
+      "KimiCode/Features/Session/ConversationBuilder.swift:874",
+      "KimiCode/Features/Session/ConversationBuilder.swift:935"
     ],
     "ws * write": [
-      "KimiCode/Features/Session/ConversationBuilder.swift:643",
-      "KimiCode/Features/Session/ConversationBuilder.swift:666",
-      "KimiCode/Features/Session/ConversationBuilder.swift:715",
-      "KimiCode/Features/Session/ConversationBuilder.swift:771",
-      "KimiCode/Features/Session/ConversationBuilder.swift:883",
-      "KimiCode/Features/Session/ConversationBuilder.swift:953"
+      "KimiCode/Features/Session/ConversationBuilder.swift:1087",
+      "KimiCode/Features/Session/ConversationBuilder.swift:1157",
+      "KimiCode/Features/Session/ConversationBuilder.swift:847",
+      "KimiCode/Features/Session/ConversationBuilder.swift:870",
+      "KimiCode/Features/Session/ConversationBuilder.swift:919",
+      "KimiCode/Features/Session/ConversationBuilder.swift:975"
     ],
     "ws client pong": [
       "config:surface_extra"

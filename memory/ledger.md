@@ -25,3 +25,9 @@
 - 帧改名：`EventStream` 同时接收新旧名（`context` / `usage` 先例）。
 - 枚举扩展：可选 + `unknown` 兜底，避免整帧解码失败。
 - 每次适配在 MoonCode `reference/README.md` 追加一节；`DemoClient` 也要跟着改，否则体验模式编译失败。
+
+## 自动沉淀的经验
+- 2.9 的压缩失败 system item 可能把 error 编成对象而非字符串；ConversationItem 与 ConversationItemPatch 都要接受双形态并保留对象详情，否则 GET turns 与 WS item.* 会整页/整帧解码失败。（run 20261203-204713）
+- 压缩 marker 应按 outcome 区分 completed/failed；旧数据缺省 outcome 时必须继续按 completed 处理。（run 20261203-204713）
+- 修改 ConversationItem 解码时，回归需同时覆盖 GET turns 整页和 WS turns/item.*，避免只验单条模型而漏掉分页或流式链路。（run 20261203-204713）
+- 收尾暂存优先按本次 files 清单显式添加并核对 ignored 文件；本次用 :(exclude)build 仍触发 git add 的 ignored-path 失败，不应靠 -f 强行纳入 build。（run 20261203-204713）
