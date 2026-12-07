@@ -30,3 +30,4 @@
 - 2.9 的压缩失败 system item 可能把 error 编成对象而非字符串；ConversationItem 与 ConversationItemPatch 都要接受双形态并保留对象详情，否则 GET turns 与 WS item.* 会整页/整帧解码失败。（run 20261203-204713）
 - 压缩 marker 应按 outcome 区分 completed/failed；旧数据缺省 outcome 时必须继续按 completed 处理。（run 20261203-204713）
 - 修改 ConversationItem 解码时，回归需同时覆盖 GET turns 整页和 WS turns/item.*，避免只验单条模型而漏掉分页或流式链路。（run 20261203-204713）
+- 压缩 outcome 改动要同时审查 ConversationBuilder、StreamPipeline、TranscriptViews：失败分支不得再产生 token/summary 等成功结果，否则只改分隔线文案仍会显示假成功。（run 20261207-011643）

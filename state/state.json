@@ -11,9 +11,10 @@
     "head": "914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58",
     "label": "2.9.0",
     "contract_blob": "d750e0795b17b0971f10062bc1da0a7cee6ca392",
-    "status": "blocked",
-    "attempts": 2,
-    "last_error": "patcher 没有产生任何改动"
+    "status": "awaiting_merge",
+    "attempts": 3,
+    "pr": "https://github.com/qkunio/mooncode/pull/8",
+    "notes_hint": "适配最新版 Kimi Code，修复上下文压缩失败时对话无法显示及压缩状态误报的问题。"
   },
   "last_release": null,
   "history": [
@@ -37,7 +38,13 @@
       "outcome": "failed",
       "version": "2.9.0",
       "error": "patcher 没有产生任何改动"
+    },
+    {
+      "run": "20261207-011643",
+      "at": "2026-12-07T01:36:06+00:00",
+      "outcome": "pr_opened",
+      "pr": "https://github.com/qkunio/mooncode/pull/8"
     }
   ],
-  "updated_at": "2026-12-07T01:11:15+00:00"
+  "updated_at": "2026-12-07T01:36:27+00:00"
 }
