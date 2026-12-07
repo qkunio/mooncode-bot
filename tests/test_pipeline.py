@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from bot import contract, pipeline, target as tg
+from bot import contract, kimi, pipeline, target as tg
 
 
 def _init_git_repo(root: Path, *, ignore_build: bool) -> None:
@@ -214,6 +214,56 @@ class ProbeAndRetryTest(unittest.TestCase):
         self.assertIsNone(state["inflight"])
         self.assertEqual(state["upstream"]["seen_version"], "2.9.1")
         self.assertEqual(state["upstream"]["compat_version"], "2.9.1")
+
+
+class KimiErrorSurfacingTest(unittest.TestCase):
+    def test_ensure_ok_includes_stderr_and_last_meta_event(self):
+        with tempfile.TemporaryDirectory() as d:
+            sd = Path(d)
+            tr = sd / "patch.transcript.jsonl"
+            err = sd / "patch.stderr.log"
+            tr.write_text(
+                '{"role":"meta","type":"system.version","version":"2.9.0"}\n'
+                '{"role":"meta","type":"turn.step.retrying","error_name":"invalid_tool_arguments","error_message":"/line_offset must be integer"}\n',
+                encoding="utf-8",
+            )
+            err.write_text("error: failed to run prompt: Prompt turn ended with reason: failed\n", encoding="utf-8")
+            ok_res = kimi.KimiResult(0, "s1", "done", 3, 12.0, tr, err)
+            kimi.ensure_ok(ok_res, "patch")
+
+            bad_res = kimi.KimiResult(1, None, "", 15, 146.0, tr, err)
+            with self.assertRaises(RuntimeError) as ctx:
+                kimi.ensure_ok(bad_res, "patch")
+            msg = str(ctx.exception)
+            self.assertIn("exit=1", msg)
+            self.assertIn("Prompt turn ended with reason: failed", msg)
+            self.assertIn("invalid_tool_arguments: /line_offset must be integer", msg)
+
+    def test_patch_surfaces_kimi_failure_instead_of_no_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            sd = Path(d)
+            tr = sd / "patch.transcript.jsonl"
+            err = sd / "patch.stderr.log"
+            tr.write_text("", encoding="utf-8")
+            err.write_text("error: Prompt turn ended with reason: failed\n", encoding="utf-8")
+            bad_res = kimi.KimiResult(1, None, "", 5, 30.0, tr, err)
+            conf = {"target": {"branch": "main", "branch_prefix": "bot/kap-"}, "verify": {"commands": []}}
+            run = pipeline.Run(conf=conf, id="test-patch-err", state={}, dry_run=True, label="2.9.0")
+            rep = contract.Report(
+                base_sha="base0000",
+                head_sha="head1111",
+                contract_unchanged=False,
+                total_changes=1,
+                consumed=[],
+                ignored_ops=[],
+            )
+            tri = {"incompatible": True, "items": [{"id": "T1", "title": "err"}]}
+            with mock.patch.object(pipeline, "RUNS", sd), \
+                 mock.patch.object(pipeline, "run_kimi", return_value=bad_res):
+                with self.assertRaises(RuntimeError) as ctx:
+                    pipeline.patch(run, rep, tri, sd, {"ops": {}})
+            self.assertIn("kimi [patch] 异常退出", str(ctx.exception))
+            self.assertNotIn("没有产生任何改动", str(ctx.exception))
 
 
 if __name__ == "__main__":

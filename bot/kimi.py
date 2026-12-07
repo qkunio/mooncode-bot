@@ -25,6 +25,7 @@ class KimiResult:
     tool_calls: int
     seconds: float
     transcript: Path
+    stderr_log: Optional[Path] = None
 
     @property
     def ok(self) -> bool:
@@ -109,7 +110,36 @@ def run_kimi(
                 if txt.strip():
                     final_text = txt
     log(f"kimi ◀ exit={code} tools={tool_calls} {seconds:.0f}s session={session_id}")
-    return KimiResult(code, session_id or session, final_text, tool_calls, seconds, transcript)
+    return KimiResult(code, session_id or session, final_text, tool_calls, seconds, transcript, errlog)
+
+
+def format_error(result: KimiResult, stage: str) -> str:
+    """把非 0 退出的 kimi 会话整理成可读错误（退出码 + stderr 尾部 + 最后一条重试/错误事件）。"""
+    parts: List[str] = [f"kimi [{stage}] 异常退出（exit={result.exit_code}, tools={result.tool_calls}, {result.seconds:.0f}s）"]
+    if result.stderr_log and result.stderr_log.exists():
+        err = result.stderr_log.read_text("utf-8", errors="replace").strip()
+        if err:
+            parts.append(err[-500:])
+    last_meta = ""
+    if result.transcript and result.transcript.exists():
+        for line in result.transcript.read_text("utf-8", errors="replace").splitlines():
+            try:
+                ev = json.loads(line)
+            except ValueError:
+                continue
+            if ev.get("role") == "meta" and (ev.get("error_name") or ev.get("error_message")):
+                name = ev.get("error_name") or ev.get("type") or "error"
+                msg = str(ev.get("error_message") or "").strip()
+                last_meta = f"{name}: {msg}"[:400]
+    if last_meta:
+        parts.append(f"last_event: {last_meta}")
+    parts.append(f"transcript={result.transcript}")
+    return "\n".join(parts)
+
+
+def ensure_ok(result: KimiResult, stage: str) -> None:
+    if not result.ok:
+        raise RuntimeError(format_error(result, stage))
 
 
 def read_handoff(path: Path, result: KimiResult, required: Sequence[str] = ()) -> Dict[str, Any]:

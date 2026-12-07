@@ -18,7 +18,7 @@ from bot import contract, github, state as st, surface as sf, target as tg
 from bot.context import memory
 from bot.context.logs import digest_build_log, head_tail
 from bot.context.pack import ContextPack
-from bot.kimi import read_handoff, run_kimi
+from bot.kimi import ensure_ok, read_handoff, run_kimi
 from bot.util import ROOT, armed, cfg, log, now_iso, sh, sh_shell, write_json
 
 SURFACE_PATH = ROOT / "memory" / "surface.json"
@@ -165,6 +165,7 @@ def triage(run: Run, rep: contract.Report, wd: Path, surface: Dict, extras: Dict
     pack.add("未被 MoonCode 使用、已忽略的变更操作", "\n".join(f"- {o}" for o in rep.ignored_ops), 9, min_tokens=400)
     res = run_kimi(pack.render(sd), cwd=wd, stage_dir=sd, conf=run.conf, agent="triage", tag="triage")
     _assert_readonly(wd, "triage")
+    ensure_ok(res, "triage")
     return read_handoff(handoff, res, required=("incompatible", "items"))
 
 
@@ -215,6 +216,7 @@ def patch(run: Run, rep: contract.Report, tri: Dict[str, Any], wd: Path, surface
     pack.add("验证命令（必须全部通过）", "\n".join(f"- `{c}`" for c in cfg(run.conf, "verify.commands", [])), 1)
     _common_memory(run, pack)
     res = run_kimi(pack.render(sd), cwd=wd, stage_dir=sd, conf=run.conf, agent="patcher", tag="patch")
+    ensure_ok(res, "patch")
     session = res.session_id or ""
 
     rounds = 0
@@ -234,6 +236,7 @@ def patch(run: Run, rep: contract.Report, tri: Dict[str, Any], wd: Path, surface
         fix.add("错误摘要", digest, 1, source=str(run.dir / f"verify-{rounds - 1}.log"))
         res = run_kimi(fix.render(run.sdir(f"fix-{rounds}")), cwd=wd, stage_dir=sd, conf=run.conf,
                        session=session, tag=f"fix-{rounds}")
+        ensure_ok(res, f"fix-{rounds}")
         session = res.session_id or session
     return read_handoff(handoff, res, required=("summary",)), session, rounds
 
@@ -276,6 +279,7 @@ def review(run: Run, rep: contract.Report, tri: Dict[str, Any], wd: Path, round_
     after = tg.git(wd, "status", "--porcelain", check=False)
     if after != before:
         raise RuntimeError(f"review 阶段是只读的，但工作区被修改了：\n{after[:800]}")
+    ensure_ok(res, f"review-{round_no}")
     return read_handoff(handoff, res, required=("verdict",))
 
 
@@ -284,8 +288,9 @@ def address_review(run: Run, wd: Path, session: str, rv: Dict[str, Any], round_n
     pack.add("审查意见", "独立审查者对你的补丁提出了以下必须处理的问题。逐条修复后重新运行验证命令，并更新 handoff 文件。", 0)
     blocking = [i for i in rv.get("issues", []) if i.get("severity") in ("blocker", "major")]
     pack.add("问题列表", json.dumps(blocking or rv.get("issues", []), ensure_ascii=False, indent=2), 1)
-    run_kimi(pack.render(run.sdir(f"address-{round_no}")), cwd=wd, stage_dir=run.sdir("patch"), conf=run.conf,
-             session=session, tag=f"address-{round_no}")
+    res = run_kimi(pack.render(run.sdir(f"address-{round_no}")), cwd=wd, stage_dir=run.sdir("patch"), conf=run.conf,
+                   session=session, tag=f"address-{round_no}")
+    ensure_ok(res, f"address-{round_no}")
 
 
 def release(run: Run, wd: Path, notes_hint: str, pr_url: str) -> Dict[str, Any]:
@@ -304,6 +309,7 @@ def release(run: Run, wd: Path, notes_hint: str, pr_url: str) -> Dict[str, Any]:
         log(f"[dry-run] 跳过发版：would run kimi releaser for {tag}")
         return {"skipped": True, "version": version}
     res = run_kimi(prompt, cwd=wd, stage_dir=sd, conf=run.conf, agent="releaser", tag="release")
+    ensure_ok(res, "release")
     data = read_handoff(handoff, res, required=("tag",))
     if not tg.remote_tag_exists(wd, tag):
         raise RuntimeError(f"releaser 声称完成，但远端没有 Tag {tag}")
