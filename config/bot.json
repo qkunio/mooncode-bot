@@ -69,7 +69,7 @@
     "merge_method": "squash"
   },
   "release": {
-    "auto": true,
+    "auto": false,
     "version_floor": "1.10",
     "workflow": "release.yml",
     "wait_for_run_sec": 180
