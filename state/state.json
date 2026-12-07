@@ -1,21 +1,13 @@
 {
   "upstream": {
     "seen_sha": null,
-    "compat_sha": "62402f173c5a838a1c1f8fa263b637a22486fa39",
-    "compat_blob": "fcb8427c6834d8e3fc9b6568788cbfc47d97c9eb",
-    "compat_at": "2026-11-26T18:10:43+00:00",
+    "compat_sha": "914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58",
+    "compat_blob": "d750e0795b17b0971f10062bc1da0a7cee6ca392",
+    "compat_at": "2026-12-07T03:31:38+00:00",
     "seen_version": "2.9.0",
-    "compat_version": "2.8.1"
+    "compat_version": "2.9.0"
   },
-  "inflight": {
-    "head": "914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58",
-    "label": "2.9.0",
-    "contract_blob": "d750e0795b17b0971f10062bc1da0a7cee6ca392",
-    "status": "awaiting_merge",
-    "attempts": 3,
-    "pr": "https://github.com/qkunio/mooncode/pull/8",
-    "notes_hint": "适配最新版 Kimi Code，修复上下文压缩失败时对话无法显示及压缩状态误报的问题。"
-  },
+  "inflight": null,
   "last_release": null,
   "history": [
     {
@@ -44,7 +36,14 @@
       "at": "2026-12-07T01:36:06+00:00",
       "outcome": "pr_opened",
       "pr": "https://github.com/qkunio/mooncode/pull/8"
+    },
+    {
+      "run": "manual-merge-pr8",
+      "at": "2026-12-07T03:31:38+00:00",
+      "outcome": "merged_manual_release",
+      "version": "2.9.0",
+      "pr": "https://github.com/qkunio/mooncode/pull/8"
     }
   ],
-  "updated_at": "2026-12-07T01:36:27+00:00"
+  "updated_at": "2026-12-07T03:31:38+00:00"
 }
