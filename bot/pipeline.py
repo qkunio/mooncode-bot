@@ -354,6 +354,45 @@ def git_branch(run: Run, rep: contract.Report) -> str:
 
 # ───────────────────────────── 总调度 ─────────────────────────────
 
+MAX_ADAPT_ATTEMPTS = 2
+
+
+def has_pending_inflight(inflight: Optional[Dict[str, Any]], max_attempts: int = MAX_ADAPT_ATTEMPTS) -> bool:
+    """是否存在仍需继续处理的在途适配（待合并 PR，或尚未耗尽重试次数的失败适配）。"""
+    if not inflight:
+        return False
+    status = inflight.get("status")
+    if status == "awaiting_merge":
+        return True
+    if status == "adapting" and int(inflight.get("attempts") or 0) < max_attempts:
+        return True
+    return False
+
+
+def probe_needs_adapt(
+    state: Dict[str, Any],
+    *,
+    trigger: str = "release",
+    latest_version: Optional[str] = None,
+    head_blob: Optional[str] = None,
+    max_attempts: int = MAX_ADAPT_ATTEMPTS,
+) -> bool:
+    """watch.yml 的 probe 阶段判断是否需要拉起 macOS runner 执行 tick。"""
+    up = state.get("upstream") or {}
+    inflight = state.get("inflight") or {}
+    if inflight.get("status") == "awaiting_merge":
+        return True
+    if trigger == "release":
+        if latest_version != up.get("seen_version"):
+            return True
+        return has_pending_inflight(inflight, max_attempts)
+    if head_blob == up.get("compat_blob"):
+        return False
+    if inflight.get("contract_blob") == head_blob and int(inflight.get("attempts") or 0) >= max_attempts:
+        return False
+    return True
+
+
 def resolve_target(conf: Dict[str, Any], version: Optional[str] = None) -> Tuple[str, str]:
     """返回 (上游 commit, 人类可读标签)。release 模式下以 npm 版本号为准。"""
     up = conf["upstream"]
@@ -373,12 +412,11 @@ def tick(run: Run, force_head: Optional[str] = None, skip_agents: bool = False, 
     else:
         head, label = resolve_target(conf, version)
     run.label = label
-    # release 模式快速路径：版本号没变就什么都不做（只花 1 次 npm 请求）
+    # release 模式快速路径：版本号没变且没有待跟进/待重试的在途适配时直接退出（只花 1 次 npm 请求）
     if (up.get("trigger", "release") == "release" and not force_head and not version
-            and label == s["upstream"].get("seen_version") and inflight.get("status") != "awaiting_merge"):
+            and label == s["upstream"].get("seen_version") and not has_pending_inflight(inflight)):
         log(f"Kimi Code 版本仍是 {label}，无需检查")
         return "no_change"
-    s["upstream"]["seen_version"] = label
     compat = s["upstream"].get("compat_sha") or github.resolve_sha(up["repo"], up["seed_ref"])
     head_blob = github.blob_sha(up["repo"], up["contract_path"], head)
     compat_blob = s["upstream"].get("compat_blob") or github.blob_sha(up["repo"], up["contract_path"], compat)
@@ -398,19 +436,26 @@ def tick(run: Run, force_head: Optional[str] = None, skip_agents: bool = False, 
             return "merged_and_released"
         if state_ == "OPEN" and inflight.get("contract_blob") == head_blob:
             log("适配 PR 仍待合并，契约无新变化，跳过")
+            s["upstream"]["seen_version"] = label
             return "awaiting_merge"
         if state_ == "OPEN" and run.side_effects:
             tg.close_pr(conf, inflight["pr"], f"Kimi Code 又发布了新版本（{label}），由新的适配取代。")
         s["inflight"] = None
+        inflight = {}
 
     # 1) 快速路径：契约文件 blob 没变 → 什么都不做（每 15 分钟一次也只花 3 个 API 调用）
     if head_blob == compat_blob:
         log(f"{label}：契约无变化，MoonCode 兼容")
         _advance(s, head, head_blob, label)
+        s["inflight"] = None
         return "no_change"
 
-    if inflight.get("contract_blob") == head_blob and inflight.get("attempts", 0) >= 2 and not force_head:
-        log("同一份契约已连续失败 2 次，等待人工介入或上游新变更")
+    if (inflight.get("contract_blob") == head_blob
+            and int(inflight.get("attempts") or 0) >= MAX_ADAPT_ATTEMPTS
+            and not force_head and not version):
+        s["upstream"]["seen_version"] = label
+        s["inflight"]["status"] = "blocked"
+        log(f"同一份契约已连续失败 {MAX_ADAPT_ATTEMPTS} 次，等待人工介入或上游新变更")
         return "blocked"
 
     # 2) 检测（确定性）
@@ -421,6 +466,7 @@ def tick(run: Run, force_head: Optional[str] = None, skip_agents: bool = False, 
     log(f"检测：{rep.total_changes} 处契约变化，{len(rep.consumed)} 处涉及 MoonCode，最高级别 {rep.max_severity}")
     if not rep.needs_adaptation:
         _advance(s, head, head_blob, label)
+        s["inflight"] = None
         st.record(s, run.id, "compatible", version=label, changes=rep.total_changes)
         return "compatible"
     if skip_agents:
@@ -429,8 +475,9 @@ def tick(run: Run, force_head: Optional[str] = None, skip_agents: bool = False, 
 
     summary: Dict[str, Any] = {"run": run.id, "base": compat[:8], "head": head[:8], "version": label, "max_severity": rep.max_severity,
                                "consumed_changes": len(rep.consumed)}
+    s["upstream"]["seen_version"] = label
     s["inflight"] = {"head": head, "label": label, "contract_blob": head_blob, "status": "adapting",
-                     "attempts": (inflight.get("attempts", 0) + 1) if inflight.get("contract_blob") == head_blob else 1}
+                     "attempts": (int(inflight.get("attempts") or 0) + 1) if inflight.get("contract_blob") == head_blob else 1}
     try:
         old_text = github.file_at(up["repo"], up["contract_path"], compat) or ""
         new_text = github.file_at(up["repo"], up["contract_path"], head) or ""
@@ -500,6 +547,8 @@ def tick(run: Run, force_head: Optional[str] = None, skip_agents: bool = False, 
     except Exception as e:  # noqa: BLE001 —— 失败也要沉淀记忆，并保留 inflight 便于重试计数
         if s.get("inflight"):
             s["inflight"]["last_error"] = str(e)[:2000]
+            if int(s["inflight"].get("attempts") or 0) >= MAX_ADAPT_ATTEMPTS:
+                s["inflight"]["status"] = "blocked"
         st.record(s, run.id, "failed", version=label, error=str(e)[:300])
         summary.update({"outcome": "failed", "error": str(e)[:2000]})
         try:
@@ -512,6 +561,7 @@ def _advance(s: Dict[str, Any], sha: str, blob: Optional[str], version: Optional
     s["upstream"]["compat_sha"] = sha
     if version:
         s["upstream"]["compat_version"] = version
+        s["upstream"]["seen_version"] = version
     s["upstream"]["compat_blob"] = blob
     s["upstream"]["compat_at"] = now_iso()
 

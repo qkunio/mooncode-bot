@@ -44,24 +44,25 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import json, os, subprocess, urllib.request
+          from bot.pipeline import probe_needs_adapt
           conf = json.load(open("config/bot.json"))
           st = json.load(open("state/state.json"))
           up = conf["upstream"]
+          trigger = up.get("trigger", "release")
           inflight = st.get("inflight") or {}
-          if up.get("trigger", "release") == "release":
+          if trigger == "release":
               url = f"https://registry.npmjs.org/-/package/{up['npm_package']}/dist-tags"
               ver = json.load(urllib.request.urlopen(url, timeout=30))[up.get("npm_dist_tag", "latest")]
               seen = st["upstream"].get("seen_version")
-              changed = ver != seen
-              print(f"Kimi Code {up.get('npm_dist_tag', 'latest')}={ver} seen={seen}")
+              changed = probe_needs_adapt(st, trigger="release", latest_version=ver)
+              print(f"Kimi Code {up.get('npm_dist_tag', 'latest')}={ver} seen={seen} inflight={inflight.get('status')} attempts={inflight.get('attempts', 0)}")
           else:
               def api(p):
                   return json.loads(subprocess.check_output(["gh", "api", p]))
               head = api(f"repos/{up['repo']}/commits/{up['branch']}")["sha"]
               blob = api(f"repos/{up['repo']}/contents/{up['contract_path']}?ref={head}")["sha"]
-              changed = blob != st["upstream"].get("compat_blob")
-              print(f"main={head[:8]} contract_blob={blob[:8]}")
-          changed = changed or inflight.get("status") == "awaiting_merge"
+              changed = probe_needs_adapt(st, trigger="main", head_blob=blob)
+              print(f"main={head[:8]} contract_blob={blob[:8]} inflight={inflight.get('status')} attempts={inflight.get('attempts', 0)}")
           print(f"changed={changed}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"changed={'true' if changed else 'false'}\n")

@@ -68,7 +68,9 @@ def split_diff_by_file(diff: str) -> List[Tuple[str, str]]:
 
 
 def commit_all(wd: Path, message: str) -> str:
-    git(wd, "add", "-A", "--", ".", ":(exclude)build")
+    git(wd, "add", "-A")
+    # 兜底：避免把 xcodebuild 产物 build/ 误提交（同时规避 :(exclude)build 对已忽略目录报 ignored-path 错误）
+    git(wd, "reset", "-q", "--", "build", check=False)
     git(wd, "-c", "user.name=mooncode-bot", "-c", "user.email=mooncode-bot@users.noreply.github.com",
         "commit", "-m", message)
     return git(wd, "rev-parse", "HEAD")
