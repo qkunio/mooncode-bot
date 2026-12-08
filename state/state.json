@@ -1,11 +1,11 @@
 {
   "upstream": {
     "seen_sha": null,
-    "compat_sha": "914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58",
+    "compat_sha": "7216a4ce554d24dc36c6584ff3a763d11369764c",
     "compat_blob": "d750e0795b17b0971f10062bc1da0a7cee6ca392",
-    "compat_at": "2026-12-07T03:31:38+00:00",
-    "seen_version": "2.9.0",
-    "compat_version": "2.9.0"
+    "compat_at": "2026-12-08T03:14:32+00:00",
+    "seen_version": "2.9.1",
+    "compat_version": "2.9.1"
   },
   "inflight": null,
   "last_release": null,
@@ -45,5 +45,5 @@
       "pr": "https://github.com/qkunio/mooncode/pull/8"
     }
   ],
-  "updated_at": "2026-12-07T03:31:38+00:00"
+  "updated_at": "2026-12-08T03:14:32+00:00"
 }
