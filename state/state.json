@@ -4,10 +4,18 @@
     "compat_sha": "1597e9c3553f7e1cebbf534717275237f39da741",
     "compat_blob": "d77a39a5411e15cc190176e1240ed7ee0c8b6b56",
     "compat_at": "2026-12-10T22:18:15+00:00",
-    "seen_version": "2.10.0",
+    "seen_version": "2.10.1",
     "compat_version": "2.10.0"
   },
-  "inflight": null,
+  "inflight": {
+    "head": "a0315bcad0ffa29985da02296cf2f2f53a1a45b4",
+    "label": "2.10.1",
+    "contract_blob": "c522aeb80e94f307c74826e31e5bc8056a0c1098",
+    "status": "awaiting_merge",
+    "attempts": 1,
+    "pr": "https://github.com/qkunio/mooncode/pull/10",
+    "notes_hint": "适配最新版 Kimi Code，修复排队消息已开始执行时点击“立即发送”被误报失败的问题。"
+  },
   "last_release": null,
   "history": [
     {
@@ -50,7 +58,13 @@
       "outcome": "compatible",
       "version": "2.10.0",
       "changes": 258
+    },
+    {
+      "run": "20261216-051104",
+      "at": "2026-12-16T05:40:04+00:00",
+      "outcome": "pr_opened",
+      "pr": "https://github.com/qkunio/mooncode/pull/10"
     }
   ],
-  "updated_at": "2026-12-10T22:18:15+00:00"
+  "updated_at": "2026-12-16T05:40:57+00:00"
 }

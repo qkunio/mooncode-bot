@@ -31,3 +31,6 @@
 - 压缩 marker 应按 outcome 区分 completed/failed；旧数据缺省 outcome 时必须继续按 completed 处理。（run 20261203-204713）
 - 修改 ConversationItem 解码时，回归需同时覆盖 GET turns 整页和 WS turns/item.*，避免只验单条模型而漏掉分页或流式链路。（run 20261203-204713）
 - 压缩 outcome 改动要同时审查 ConversationBuilder、StreamPipeline、TranscriptViews：失败分支不得再产生 token/summary 等成功结果，否则只改分隔线文案仍会显示假成功。（run 20261207-011643）
+- 批量 prompts:steer 的立即发送要把 PROMPT_NOT_FOUND 与旧数字 40402 映射到同一成功竞态分支；仅扩展解码而不复用该分支，仍会误报失败并无法正确恢复队列项。（run 20261216-051104）
+- 此类错误信封演进要同时保留旧数字码、旧路由回退和非目标错误抛出；回归至少覆盖新命名响应、旧数字响应、非目标错误及旧路由。（run 20261216-051104）
+- iOS 27.1 新增的 SwiftUI 工具栏 API 不能只靠运行时 availability，需按 SwiftUI SDK 条件编译，避免旧 SDK 在编译期失败。（run 20261216-051104）
